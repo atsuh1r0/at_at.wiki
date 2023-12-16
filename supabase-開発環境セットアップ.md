@@ -45,10 +45,15 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY="************************"
 ```
 
 ## 5. ローカルDBのセットアップ
+1. 以下のコマンドを叩くとルートディレクトリの`supabase/`のmigrationファイルの中身が随時実行され、ローカルのDBが構築される。
 ```bash
 supabase reset
 ```
-ルートディレクトリの`supabase/`のmigrationファイルの中身が随時実行され、ローカルのDBが構築される。
+
+2. 以下のURLにアクセスし、右上の`Add User`->`Create a new user`を選択し任意のEmailとPasswordを入力、`Auto Confirm User?`にチェックを入れて`Create user`をクリック。
+
+今後の開発ではこのユーザーでログインする。また、別ユーザーを作成する際もこの方法で作成することができる。
+
 
 ## 6. ローカルDBの停止
 開発終了時は必ずローカルDBを停止する。
