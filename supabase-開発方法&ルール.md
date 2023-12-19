@@ -2,26 +2,26 @@
 
 ### 起動
 ```bash
-supabase start
+npx supabase start
 ```
 
 ### 停止
 ```bash
-supabase stop
+npx supabase stop
 ```
 
 
 ### マイグレーションリストの表示
 passwordは管理者より配布。
 ```bash
-supabase migration list -p ************
+npx supabase migration list -p ************
 ```
 
 
 ### マイグレーションファイルの作成
 - SQLを自作する方法
 ```bash
-supabase migration new ********
+npx supabase migration new ********
 ```
 `********`は作りたいファイルの名前。**なお本開発では基本的にこの方法は使わない。**
 
@@ -31,7 +31,7 @@ supabase migration new ********
 
 http://localhost:54323 にアクセス。ローカル用のダッシュボードが開くのでそこでテーブル作成などの操作を実行。その後以下のコマンドを叩く。
 ```bash
-supabase db diff -f ********
+npx supabase db diff -f ********
 ```
 `********`は作りたいファイルの名前。**本開発ではこの方法を使用する。**
 
@@ -39,33 +39,33 @@ supabase db diff -f ********
 
 ### マイグレーションのロールバック&実行
 ```bash
-supabase db reset
+npx supabase db reset
 ```
 
 
 ### ローカルDBの変更をリモートDBに反映
 ```bash
-supabase db push
+npx supabase db push
 ```
 反映されるのはmigrationファイルの内容。レコードなどは反映されない。
 
 
 ### リモートDBの差分をローカルDBに取り込む
 ```bash
-supabase db pull
+npx supabase db pull
 ```
 他の開発者がリモートDBを更新した際に使用する。基本的にリモートDBを直接操作することはありえないため、他の開発者から連絡があった場合に実行する。
 
 ### types・型生成
 DB変更後は基本的に以下のコマンドを叩いて都度型情報を更新する。
 ```bash
-supabase gen types typescript --local > src/types/database.types.ts
+npx supabase gen types typescript --local > src/types/database.types.ts
 ```
 
 
 ### 状態確認
 ```bash
-supabase status
+npx supabase status
 ```
 表示されるStudio URLのダッシュボードでDB操作を行う。また、 Inbucket URLではローカルで送信したメールなどの受信を行う。
 
