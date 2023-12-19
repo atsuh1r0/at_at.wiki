@@ -10,7 +10,7 @@ https://supabase.com/dashboard/account/tokens
 ### CLIsupabaseにログインする
 プロジェクトルートディレクトリにて
 ```bash
-supabase login
+npx supabase login
 ```
 アクセストークンを求められるため、先ほどコピーしたトークンを貼り付けてEnter⤵︎
 
@@ -20,14 +20,14 @@ supabase login
 
 **ReferenceIDおよびpasswordは管理者によって配布される**。
 ```bash
-supabase link --project-ref ******************** -p
+npx supabase link --project-ref ******************** -p
 ```
 パスワードを求められるので入力してEnter⤵︎
 
 
 ## 3. ローカルDBの立ち上げ
 ```bash
-supabase start
+npx supabase start
 ```
 `supabase reset`を行わない限り2回目以降立ち上げた際もデータは継続される。
 
@@ -35,7 +35,7 @@ supabase start
 ## 4. .env.localの設定
 1. 以下コマンドを叩き、`API URL`と`anon key`をコピー。
 ```bash
-supabase status
+npx supabase status
 ```
 2. ルートディレクトリに`.env.local`ファイルを作成し、以下をコピー&ペースト。**`SUPABASE_URL`及び`ANON_KEY`に先ほどコピーしたURLとkeyを貼り付け**。
 ```bash
@@ -47,7 +47,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY="************************"
 ## 5. ローカルDBのセットアップ
 1. 以下のコマンドを叩くとルートディレクトリの`supabase/`のmigrationファイルの中身が随時実行され、ローカルのDBが構築される。
 ```bash
-supabase reset
+npx supabase reset
 ```
 
 2. 以下のURLにアクセスし、右上の`Add User`->`Create a new user`を選択し任意のEmailとPasswordを入力、`Auto Confirm User?`にチェックを入れて`Create user`をクリック。
@@ -58,7 +58,7 @@ supabase reset
 ## 6. ローカルDBの停止
 開発終了時は必ずローカルDBを停止する。
 ```bash
-supabase stop
+npx supabase stop
 ```
 再開時は`supabase start`を再度打てばOK。
 
