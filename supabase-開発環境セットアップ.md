@@ -55,7 +55,8 @@ npx supabase db reset
 
 
 2. 以下のURLにアクセスし、右上の`Add User`->`Create a new user`を選択し任意のEmailとPasswordを入力、`Auto Confirm User?`にチェックを入れて`Create user`をクリック。
-http://localhost:54323
+
+http://localhost:54323/project/default/auth/users
 
 今後の開発ではこのユーザーでログインする。また、別ユーザーを作成する際もこの方法で作成することができる。
 
